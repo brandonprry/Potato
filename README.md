@@ -21,7 +21,7 @@ With the ability to spoof NBNS responses, we can target our NBNS spoofer at 127.
 At the same time, we run an HTTP server locally on 127.0.0.1. When it receives a request for "http://wpad/wpad.dat", it responds with something like the following:
 
 ```js
-FindProxyForURL(url,host) {
+function FindProxyForURL(url,host) {
   if (dnsDomainIs(host, "localhost"))
     return "DIRECT";
   return "PROXY 127.0.0.1:80";
